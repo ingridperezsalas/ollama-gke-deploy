@@ -1,0 +1,28 @@
+replicaCount: 1
+
+image:
+  repository: ollama/ollama
+  tag: "0.5.4"
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 11434
+resources:
+  limits:
+    cpu: 2000m # 2 vCPU (Node maximum)
+    memory: 3Gi # 3 GB (Leaving 1GB free for the OS)
+  requests:
+    # Minimum required to start
+    cpu: 100m # 0.5 vCPU 
+    memory: 1.5Gi # 2 GB RAM
+# PERSISTENCE -> Virtual Disk / Persistent Volume
+persistence:
+  enabled: true
+  size: 20Gi 
+  storageClass: "" # Leave empty to use provider default (GKE pd-standard)
+  accessMode: ReadWriteOnce
+# PROBES: Automatic health monitoring
+probes:
+  enabled: true
+  initialDelaySeconds: 30 # Allow time for Ollama to boot before checking

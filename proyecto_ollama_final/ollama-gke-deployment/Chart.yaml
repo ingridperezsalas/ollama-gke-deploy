@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ollama-chart
+description: Ollama AI Deployment with Persistence and High Availability
+type: application
+version: 0.2.0
+appVersion: "0.5.4"
